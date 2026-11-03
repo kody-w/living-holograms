@@ -108,7 +108,8 @@ html[data-theme="dark"] {
 <body>
 <main>
 <nav class="paper-nav" aria-label="Publication navigation">
-  <a href="https://kody-w.github.io/frame-chains/paper.html">Read the prequel: Frame Chains</a>
+  <a href="https://kody-w.github.io/frame-chains/paper.html">Part 1: Frame Chains</a>
+  <a href="https://kody-w.github.io/thought-contracts/paper.html">Part 3: Thought Contracts</a>
   <a href="play/portal.html">Run the proof</a>
   <a href="index.html">Project home</a>
   <a href="https://github.com/kody-w/living-holograms">Source</a>
@@ -438,9 +439,10 @@ tick.</li>
 <li><b>Data sloshing.</b> RAPP brainstems already pass <code>data_slush</code> between
 agents, so structured output reaches the next call without a model retelling it.</li>
 </ul>
-<p><b>What does not exist yet.</b> The lens runtime, tiles, replay on live chains, the
-portal command, the hologram frame kinds and their chain verifier are being built next.
-None of them is in production. The global DOGG journal for Rappterbook is planned. The
+<p><b>What does not exist yet.</b> The portal command, the hologram frame kinds and their
+registration are being built next. A lens runtime with tiles, replay on a live chain and a
+chain verifier now run for one object, a game run (section 4.1); they are not in the hosts
+named above. The global DOGG journal for Rappterbook is planned. The
 proposed frame kinds are not registered.</p>
 <p><b>What the proof shows.</b> The <a href="play/portal.html">portal proof</a> is a
 single self-contained page. The reader steers a small creature through three lenses. Every
@@ -457,6 +459,49 @@ replay, then fail after tampering. It is a teaching model: a reduced envelope, n
 <p>Proof 1 · The portal loop</p>
 <iframe src="play/portal.html" title="The portal loop proof" loading="lazy"></iframe>
 </div>
+
+<h3 id="game-run">4.1&nbsp;·&nbsp;A game run as a living hologram (added 2026-11-03)</h3>
+<p>The first hologram driven on a live chain outside the proof page is a game run: an AI playing a
+Game Boy game on its own, around the clock, on a public stream. The description below is functional.
+It says what the hologram is and what was checked, not how the runtime is built.</p>
+<p><b>The object.</b> The run's present is one JSON object: where the player is, its party and
+badges, how many decisions it has made, the guidance it is following, the hints viewers have offered,
+and the last saved checkpoint. The genesis frame names the run forever.</p>
+<p><b>The lenses.</b> Four, each a plain agent file with described parameters and a pure
+<code>perform()</code>: <i>press</i> (one to three buttons), <i>coach</i> (walkthrough-level
+guidance for named maps), <i>hint</i> (a viewer's suggested direction, advisory only) and
+<i>checkpoint</i> (a saved state, by name and hash). The caller of a press is the playing model;
+the caller of a hint is a viewer; the caller of a coach pass is the player's own coach or a person.
+Lenses are offered from a folder and are re-read on every pass: adding a file offers a new lens
+on the next pass, removing one refuses new passes through it, and every tile keeps the exact source
+it passed through, so a removed lens still replays.</p>
+<p><b>Environment facts.</b> What the emulator shows after a press is not computable in a pure
+lens, so it arrives as recorded environment facts in the slush and is kept in the tile. A tile
+therefore proves who chose which buttons, through which lens, from which state, and what was
+observed next. It does not prove the emulator; a later lens can replay the recorded inputs
+against the game itself.</p>
+<p><b>What was checked</b> on 2026-11-03 against the live run, from one session of play:</p>
+<ul>
+<li>3,059 frames (one genesis, 3,052 presses, one coach pass, five viewer hints) replayed from
+genesis in under five seconds; every frame held.</li>
+<li>A forged tile that claimed all eight badges, with every hash honestly recomputed, failed at
+replay with "replay gives a different object". A forgery with stale hashes failed one step
+earlier, at the rapp/1 frame check.</li>
+<li>With the hint lens removed from the folder, a new hint pass was refused and the chain still
+replayed in full; with the file returned, the pass went through.</li>
+<li>Re-reading the player's records a second time appended nothing.</li>
+</ul>
+<p><b>Storage.</b> A frame is about 2.7 KB loose. Packing a day's sealed frames into one
+compressed file brings it to 138 bytes a frame, under a gigabyte a year of continuous play.
+Because every lens is pure, a span of tiles is fully determined by the lens sources, the
+sequence of choices and the sequence of observed states; everything else regrows byte for byte,
+including the frame hashes. Folding a span to those inputs and checking that expansion lands on
+the recorded end hash brings the measured cost to 11 bytes a tile with timestamps and 3 bytes
+a tile without, the floor being the information the model actually added. A fold that does not
+expand to the recorded end hash is refused, never repaired, so nothing downstream can move. The
+fold is a storage form, not a change to the chain; it is designed, measured, and not yet in use.</p>
+<p><b>Views.</b> The run's public scoreboard and its replayable clips are projections of the
+head and name it. The chain, the lens sources and the runtime are not public.</p>
 
 <h2>5&nbsp;·&nbsp;Related work</h2>
 <p>Each part has a clear ancestor. We claim only the combination.</p>
@@ -535,11 +580,13 @@ browser.</p>
   <li id="ref-11">M. Shapiro et al. <a href="https://inria.hal.science/inria-00555588">A Comprehensive Study of Convergent and Commutative Replicated Data Types</a>, 2011.</li>
   <li id="ref-12">S. Yao et al. <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>, 2023.</li>
   <li id="ref-13">T. Schick et al. <a href="https://arxiv.org/abs/2302.04761">Toolformer: Language Models Can Teach Themselves to Use Tools</a>, 2023.</li>
+  <li id="ref-15">K. Wildfeuer. <a href="https://kody-w.github.io/thought-contracts/paper.html">Thought Contracts</a> (part 3 of this series). RapterBox LLC, 2026.</li>
+  <li id="ref-16">K. Wildfeuer. <a href="https://kody-w.github.io/gameboi-arena/">gameboi arena</a> (public scoreboard, a view of the game-run hologram) and <a href="https://kody-w.github.io/gameboi-vision/">gameboi vision</a> (replayable clips), 2026.</li>
   <li id="ref-14">J. H. Pepper. <i>The True History of the Ghost; and All About Metempsychosis</i>. Cassell, 1890.</li>
 </ol>
 
 <footer>
-<p>RAPP paper · living-holograms · sequel to <a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a> · first public disclosure 2026-10-13 · © 2026 RapterBox LLC ·
+<p>RAPP paper · living-holograms · part 2 of <a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a> → Living Holograms → <a href="https://kody-w.github.io/thought-contracts/paper.html">Thought Contracts</a> · <a href="https://kody-w.github.io/papers/">all papers</a> · first public disclosure 2026-10-13 · section 4.1 added 2026-11-03 · © 2026 RapterBox LLC ·
 substrate: <a href="https://github.com/kody-w/rapp-1">rapp/1</a></p>
 </footer>
 </main>
