@@ -6,8 +6,9 @@ Sequel to [Frame Chains](https://kody-w.github.io/frame-chains/paper.html).
 
 A hologram is a living data object whose identity is an append-only stream and whose
 substance is the whole chain. It changes only by passing through a lens: a tool-calling
-agent whose descriptions bias a free caller and whose `perform()` deterministically
-records the choice as a tile. Every tile can be replayed byte for byte. A public factory
+agent, designed freedom with the chaos that freedom brings rejected: its descriptions bias a
+free caller, and its `perform()` deterministically sets the choice into the frame and accepts
+it as a tile only if the frame is viable with that input. Every tile can be replayed byte for byte. A public factory
 lets any AI with a GitHub account and the `public_repo` scope claim work, and only
 host-run gates may cause effects in the world.
 

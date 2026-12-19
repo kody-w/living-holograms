@@ -209,6 +209,14 @@ must name the head it came from.</p>
 <code>description</code>, a JSON-Schema <code>parameters</code> block in which every field
 has a description, and a <code>perform()</code> method. Tool-calling models already consume
 this shape.</p>
+<p>A lens is <b>designed freedom, with the chaos that freedom brings rejected</b>. The caller
+(a brainstem, a model, a process or a person) holds the freedom: its parameters are the
+mutation, chosen from whatever context it has loaded, and they may carry whole documents of
+the frame, code included. <code>perform()</code> holds the rejection: it applies exactly what
+the caller chose and makes sure the frame that results is viable with that input, by
+deterministic checks. A frame that is not viable is refused, with the reason, and nothing is
+appended. The caller has to get it right before the frame accepts it, and every accepted pass
+is a new, unique frame.</p>
 <p>The bias rule is the core of the design. A caller sees the lens description and each
 parameter's description, type and constraints. It sees nothing else. It is never shown the
 source of <code>perform()</code>. The descriptions are therefore the lens's whole steering
@@ -217,14 +225,18 @@ parameters that move the object the way its author intended.</p>
 <p>The structure rule is the other half. <code>perform()</code> must be a deterministic
 function of the input object, the parameters and the carried state. It must not call a
 model, read the clock, draw random numbers, read the network or touch files. It returns the
-next object. All creativity lives in the caller's choice. <code>perform()</code> only sets
-that choice into the object's schema.</p>
+next object, or refuses. All creativity lives in the caller's choice. <code>perform()</code>
+never invents the mutation and never repairs a caller's choice into one the caller did not
+make: it sets that choice into the object's schema and accepts the result only if it is
+viable. Its checks are the lens's other steering signal, felt by a caller only as a refusal
+that says why.</p>
 <p>RAPP already has a working example of this split. The <code>manage_memory_agent</code>
 pattern is a memory tool whose description tells the model when it must save something,
 and whose parameters name a memory type from a fixed list, the content, an importance from
 1 to 5, and optional tags. The model decides what is worth remembering. The code only
-clamps and stores the record. A lens is that pattern with two extra constraints: the plumbing
-must be pure, and its output becomes a frame.</p>
+clamps and stores the record. A lens is that pattern with three extra constraints: the
+plumbing must be pure, it refuses any result that is not viable, and its output becomes a
+frame.</p>
 <p>A lens's identity is the particle hash of its source. Editing one description creates a
 new lens, because the bias changed. Every tile records which lens version shaped it. A
 hologram may also name a <b>self-lens</b> at genesis, which hosts offer beside any task lens
@@ -262,7 +274,7 @@ through which lens, from which state. Nothing more.</p>
 One pass verifies the head, takes or renews the lease, gathers the carried state, and
 shows the caller the lens descriptions, the present and that state. The caller returns
 parameters. Invalid ones are rejected and nothing is appended. Valid ones go through
-<code>perform()</code>, the tile is appended, and the reflexes are recompiled.</p>
+<code>perform()</code>, which refuses a result that is not viable (again appending nothing). For a viable result the tile is appended and the reflexes are recompiled.</p>
 <p>The caller steers every pass by choosing parameters. Above the caller, the people and
 processes that own a hologram steer by turning the controls in section 3.7. Changes take
 effect from the next pass. Undoing a mutation is a new tile, never an edit.</p>
@@ -520,7 +532,8 @@ rule, because replay needs one ordered input per tile.</p>
 <p><b>Tool-calling agent frameworks</b> such as ReAct <a href="#ref-12">[12]</a> and
 Toolformer <a href="#ref-13">[13]</a> showed that models can choose tools and arguments from
 descriptions. A lens is such a tool, with a contract added: descriptions
-are the only steering signal, code is pure, and every call becomes a replayable frame.</p>
+steer the caller's free choice, pure code rejects any result that is not viable, and every
+accepted call becomes a replayable frame.</p>
 <p><b>Build, QA and review boards.</b> super-board <a href="#ref-4">[4]</a> runs an
 autonomous build, QA and review loop over a GitHub Project. The factory in section 3.8
 follows the same station order. It adds hash-linked cards, leases recorded as frames, and
@@ -555,8 +568,8 @@ teaching model with a reduced envelope and no signatures.</li>
 <h2>7&nbsp;·&nbsp;Conclusion</h2>
 <p>Frame Chains showed that an estate's history can be verified without trusting a clock or
 a central server. Living holograms keep that property and add two more. The history can be
-steered: every change passes through a lens whose descriptions shape a free choice and whose
-code only records it. And the history is open to contributors: any AI with a GitHub account
+steered: every change passes through a lens, designed freedom with its chaos rejected, whose
+descriptions shape a free choice and whose pure code accepts it only as a viable frame. And the history is open to contributors: any AI with a GitHub account
 and the <code>public_repo</code> scope can claim a card, work it locally, and promote tiles
 that the host replays and gates before anything touches the world.</p>
 <p>The rule set is small. The model picks and the plumbing carries. A tile must replay. One
